@@ -1,0 +1,24 @@
+LuzOS — Licenças / Licenses
+===========================
+
+Este repositório usa duas licenças, aprovadas pela mantenedora em
+2026-12-18 / This repository uses two licenses, approved by the
+maintainer on 2026-12-18:
+
+1. Drivers e kernel (drivers/, kernel/, e patches de kernel):
+   GNU General Public License v2.0 (GPL-2.0)
+   Texto completo em LICENSES/GPL-2.0.txt
+
+2. Interface, temas, papéis de parede e artes
+   (ui/, themes/, wallpapers/, assets/):
+   MIT License
+   Texto completo em LICENSES/MIT.txt
+
+Scripts de sistema e ferramentas (system/, tools/) e documentação
+(docs/): MIT License, salvo indicação contrária no próprio arquivo.
+
+Projetos de terceiros não são copiados neste repositório; são
+referenciados com versão pinada e mantêm suas próprias licenças.
+Veja docs/licencas-e-creditos.md.
+
+Nenhum firmware proprietário é redistribuído neste projeto.

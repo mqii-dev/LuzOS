@@ -1,0 +1,10 @@
+{
+  "name": "Floresta",
+  "bg1": "#06221e",
+  "bg2": "#0c4a3a",
+  "bg3": "#96e6aa",
+  "accent": "#000000",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "../wallpapers/floresta.ppm"
+}

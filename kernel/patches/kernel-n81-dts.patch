@@ -1,0 +1,76 @@
+diff --git a/arch/arm/boot/dts/samsung/Makefile b/arch/arm/boot/dts/samsung/Makefile
+index de69a7541..e6de7f5cd 100644
+--- a/arch/arm/boot/dts/samsung/Makefile
++++ b/arch/arm/boot/dts/samsung/Makefile
+@@ -49,6 +49,7 @@ dtb-$(CONFIG_ARCH_S3C64XX) += \
+ 	s3c6410-smdk6410.dtb
+ dtb-$(CONFIG_ARCH_S5L8930) += \
+ 	s5l8930-apple-k48.dtb \
++	s5l8930-apple-n81.dtb \
+ 	s5l8930-apple-n90.dtb
+ dtb-$(CONFIG_ARCH_S5PV210) += \
+ 	s5pv210-aquila.dtb \
+diff --git a/arch/arm/boot/dts/samsung/s5l8930-apple-n81.dts b/arch/arm/boot/dts/samsung/s5l8930-apple-n81.dts
+new file mode 100644
+index 000000000..c9b8e4c0d
+--- /dev/null
++++ b/arch/arm/boot/dts/samsung/s5l8930-apple-n81.dts
+@@ -0,0 +1,58 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * N81AP - Apple iPod touch 4 (rascunho, fase 1 RAM-only)
++ *
++ * Baseado na estrutura do DTS do iPhone 4 (n90) do fork archeYR/linux
++ * branch apple-n90, que usa o mesmo SoC S5L8930 e a mesma tela 640x960.
++ * Diferencas e chutes documentados em README-n81-dts.md neste diretorio.
++ */
++/dts-v1/;
++#include "s5l8930.dtsi"
++
++/ {
++	model = "Apple iPod touch 4";
++	compatible = "apple,n81", "samsung,s5l8930";
++	chassis-type = "handset";
++
++	chosen {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		framebuffer@f700000 {
++			compatible = "simple-framebuffer";
++			/* CHUTE: mesmo endereco do n90; confirmar onde o
++			 * OpeniBoot/iBoot do n81 deixa o framebuffer. */
++			reg = <0xf700000 (640 * 960 * 4)>;
++			width = <640>;
++			height = <960>;
++			stride = <(640 * 4)>;
++			format = "x8r8g8b8";
++		};
++	};
++
++	memory@0 {
++		device_type = "memory";
++		/* iPod touch 4 tem 256 MB (iPhone 4 tem 512 MB) */
++		reg = <0 0x10000000>;
++	};
++
++	reserved-memory {
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		fbmem: fbmem@f700000 {
++			reg = <0xf700000 (640 * 960 * 4)>;
++			no-map;
++		};
++
++		ramoops: ramoops@ffe0000 {
++			compatible = "ramoops";
++			/* 0x0ffe0000 + 128 KiB ainda cabe nos 256 MB */
++			reg = <0xffe0000 0x20000>;
++			record-size = <0x4000>;
++			console-size = <0x4000>;
++		};
++	};
++};

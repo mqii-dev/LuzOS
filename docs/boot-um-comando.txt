@@ -1,0 +1,35 @@
+LUZOS — BOOT EM UM COMANDO (kit simplificado)
+=============================================
+
+Você precisa: iPod touch 4 com jailbreak, cabo 30 pinos, notebook
+com Linux live em pendrive (qualquer distribuição atual), backup
+feito e bateria acima de 80%. Tudo roda em RAM: nada é gravado no
+iPod e o iOS volta intacto no hard reset.
+
+1) Extraia o zip do kit e entre na pasta dele no terminal.
+2) Rode UM comando:
+       ./luzos-boot.sh
+   (na primeira vez, se faltar dependência, ele oferece instalar;
+   aperte Enter e digite a senha do sudo se pedir)
+3) Aperte Enter para começar e coloque o iPod em DFU:
+   cabo conectado, iPod desligado, Power+Home juntos por 10s,
+   solte o Power e segure o Home por mais 5s. Tela preta = DFU.
+4) Só assista: o script detecta o DFU sozinho, envia o OpeniBoot,
+   espera ele aparecer, manda kernel + sistema e boota. Progresso
+   em português na tela, passo a passo [1/6] até [6/6].
+5) Fotografe a tela de diagnóstico do iPod quando ela aparecer.
+6) Para sair: Power+Home até a maçã. O iOS volta sem alterações.
+
+Correção 2026-12-19: o script agora manda um comando por vez e
+espera a confirmação do OpeniBoot ("ACM: Done" / "ACM: Received
+file") antes do próximo — antes ele podia despejar comandos
+rápido demais e a tela enchia de "ACM: Starting <lixo>... No
+such item". Se alguma confirmação não vier no prazo, ele para
+sem enviar mais nada (nunca manda o boot no escuro): hard reset,
+refaça o DFU e use o modo manual.
+
+Se algo falhar: o log fica em logs/luzos-boot-*.log — mande foto
+dele. Modo manual antigo (você digitando os comandos):
+       ./luzos-boot.sh --manual
+Só verificar arquivos sem tocar no iPod:
+       ./luzos-boot.sh --check

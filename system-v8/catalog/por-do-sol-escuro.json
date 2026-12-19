@@ -1,0 +1,12 @@
+{
+  "name": "Por do Sol Escuro",
+  "autor": "LuzOS",
+  "descricao": "Entardecer quente sobre fundo escuro",
+  "bg1": "#2b0f1e",
+  "bg2": "#6e1f3c",
+  "bg3": "#ff9a56",
+  "accent": "#ffb056",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "wallpapers/por-do-sol-escuro.ppm"
+}

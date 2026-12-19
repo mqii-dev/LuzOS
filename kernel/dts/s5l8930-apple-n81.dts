@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * N81AP - Apple iPod touch 4, build v2 (display+botoes+USB gadget)
+ * RAM-only. Base: DTS v1 que bootou em 2026-12-18 (simplefb
+ * 0x0f700000 confirmado por clcd_dump) + GPIO/botoes.
+ *
+ * Botoes (OpeniBoot archeYR plat-a4: buttons.h:6-9, buttons.c:6-11;
+ * gpio.h base 0xBFA00000, IRQ agregada 0x74 = VIC3 linha 20):
+ *   Home=GPIO0, Hold/Power=GPIO1, Vol+=GPIO2, Vol-=GPIO3,
+ *   todos ativo-baixo (buttons_is_pushed = !gpio_pin_state).
+ * gpio-keys-POLLED de proposito: nao usa IRQ nem escreve registrador
+ * de modo/IRQ do GPIO (direction_input e no-op no driver); so le o
+ * bit 0 de cada pino a cada 30 ms. IRQ de verdade fica p/ depois que
+ * o polling confirmar os niveis no aparelho.
+ * Codigos semanticos; a UI do initramfs-diag traduz:
+ *   KEY_HOME(102)->Enter/desbloqueia, KEY_VOLUMEUP(115)->cima,
+ *   KEY_VOLUMEDOWN(114)->baixo, KEY_POWER(116)->Esc/voltar.
+ * USB: no DWC2/PHY vem do s5l8930.dtsi (usb@86100000 peripheral,
+ * phy@86000000) igual ao n90; a correcao do gadget e config+init
+ * (configfs ECM/RNDIS/ACM, sem g_ether legacy disputando o UDC).
+ * Backlight: sem no (PMU nao mapeada; nao chutar escrita) - pendente.
+ */
+/dts-v1/;
+#include "s5l8930.dtsi"
+
+/ {
+	model = "Apple iPod touch 4";
+	compatible = "apple,n81", "samsung,s5l8930";
+	chassis-type = "handset";
+
+	chosen {
+		bootargs = "console=tty0 loglevel=8 gpio_apple_s5l8930.allow_output=1";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		framebuffer@f700000 {
+			compatible = "simple-framebuffer";
+			/* Confirmado no aparelho: clcd_dump 2026-12-18 */
+			reg = <0xf700000 (640 * 960 * 4)>;
+			width = <640>;
+			height = <960>;
+			stride = <(640 * 4)>;
+			format = "x8r8g8b8";
+		};
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0 0x10000000>; /* 256 MB */
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		fbmem: fbmem@f700000 {
+			reg = <0xf700000 (640 * 960 * 4)>;
+			no-map;
+		};
+
+		ramoops: ramoops@ffe0000 {
+			compatible = "ramoops";
+			reg = <0xffe0000 0x20000>;
+			record-size = <0x4000>;
+			console-size = <0x4000>;
+		};
+	};
+
+	soc {
+		/*
+		 * Clock-gates PMGR (janela 0xBF101010). So leitura no
+		 * probe + enable sob demanda; disable e no-op padrao.
+		 * Necessario p/ o Wi-Fi (gate SDIO 0x24) do agente wifi;
+		 * sem consumidor aqui, nao liga nem desliga nada.
+		 */
+		pmgr: clock-controller@bf101010 {
+			compatible = "apple,s5l8930-pmgr-gates";
+			reg = <0xbf101010 0x100>;
+			#clock-cells = <1>;
+			clocks = <&osc24M>;
+			clock-names = "parent";
+			status = "okay";
+		};
+
+		gpio: gpio@bfa00000 {
+			compatible = "apple,s5l8930-gpio";
+			reg = <0xbfa00000 0x1000>;
+			interrupt-parent = <&vic3>;
+			interrupts = <20>; /* 0x74 = VIC3/20, nao usada no polling */
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			apple,ngpio = <176>;
+			status = "okay";
+		};
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys-polled";
+		poll-interval = <30>; /* ms; debounce efetivo ~30-60ms */
+
+		home {
+			label = "Home";
+			linux,code = <102>; /* KEY_HOME */
+			gpios = <&gpio 0 1>; /* GPIO_ACTIVE_LOW */
+		};
+		power {
+			label = "Power";
+			linux,code = <116>; /* KEY_POWER */
+			gpios = <&gpio 1 1>;
+		};
+		volume-up {
+			label = "Volume Up";
+			linux,code = <115>; /* KEY_VOLUMEUP */
+			gpios = <&gpio 2 1>;
+		};
+		volume-down {
+			label = "Volume Down";
+			linux,code = <114>; /* KEY_VOLUMEDOWN */
+			gpios = <&gpio 3 1>;
+		};
+	};
+	touchscreen@82100000 {
+		compatible = "apple,n81-multitouch";
+		reg = <0x82100000 0x1000>, <0xbfa00000 0x1000>,
+		      <0xbf101010 0x100>, <0x83200000 0x1000>;
+		reg-names = "spi", "gpio", "pmgr", "i2c0";
+		interrupt-parent = <&vic3>;
+		interrupts = <20>;
+		apple,reset-pin = <20>;
+		apple,atn-pin = <21>;
+		apple,cs-pin = <49>;
+		apple,spi-clkdiv-frame = <3>;
+		apple,spi-clkdiv-fw = <5>;
+		firmware-name = "apple/n81-touch-fw.bin";
+		apple,cal-firmware-name = "apple/n81-touch-cal.bin";
+		touchscreen-size-x = <640>;
+		touchscreen-size-y = <960>;
+		status = "okay";
+	};
+
+};
+
+#include "s5l8930-n81-wifi.dtsi"
+
+/*
+ * v7 (2026-12-18) -- extracao real do device tree do iOS dela.
+ * Detalhes e fato-vs-inferencia: docs/hardware-n81.md
+ * Touch: driver LIGADO na config v7 (na v6 estava desligado!) +
+ * calibracao real de 1024B no initramfs privado
+ * (lib/firmware/apple/n81-touch-cal.bin). Pinos conferidos:
+ * reset GPIO20, ATN GPIO21, CS GPIO49, PMU LDO10, PMU GPIO0 clock.
+ * Wi-Fi: reset GPIO6 confirmado; DT diz clock-gate 0x30, OpeniBoot
+ * usa 0x24 -- mantido 0x24, conferir no diag do boot v7.
+ * Bluetooth (uart1 0x82600000, reset GPIO8 ativo-baixo, wake GPIO7,
+ * 3 Mbaud, vendor 0x05ac product 0x129e): SEM .hcd ainda, no
+ * desligado de proposito p/ nao travar o boot. Ligar quando o .hcd
+ * for extraido (hci_bcm via serdev, shutdown/reset/wake-gpios).
+ * Audio CS42L59 (i2c0 0x4A, spkr_mute GPIO161, mic LDO7) e sensores
+ * (lis331dlh i2c2 0x19, ap3gdl 0x68/0x6A, tsl2581 0x49): dependem de
+ * barramento I2C S5L8930 que a arvore ainda nao tem -- documentados,
+ * fora deste boot. Backlight via PMU/SWI: sem escrita sem mapear.
+ */

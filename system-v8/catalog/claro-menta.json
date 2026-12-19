@@ -1,0 +1,11 @@
+{
+  "name": "Claro Menta",
+  "autor": "LuzOS",
+  "descricao": "Tema claro menta, gradiente gerado",
+  "bg1": "#dff5ea",
+  "bg2": "#a8e6cf",
+  "bg3": "#3aa17e",
+  "accent": "#1f7a5c",
+  "dark": 0,
+  "clock_scale": 15
+}

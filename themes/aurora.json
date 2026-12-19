@@ -1,0 +1,10 @@
+{
+  "name": "Aurora",
+  "bg1": "#123456",
+  "bg2": "#40206e",
+  "bg3": "#e87848",
+  "accent": "#000000",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "../wallpapers/noite-violeta.ppm"
+}

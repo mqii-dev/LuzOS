@@ -1,0 +1,327 @@
+LuzOS v8.0 — LEIA-ME: como tudo funciona
+=========================================
+
+Este arquivo explica o kit inteiro, sem pressa e sem mistério:
+o que é o LuzOS, como ele liga, o que já funciona de verdade,
+o que ainda está em teste, para que serve cada app e o que fazer
+se algo der errado.
+
+------------------------------------------------------------
+1. O QUE É O LUZOS
+------------------------------------------------------------
+O LuzOS é um sistema Linux feito sob medida para o seu
+iPod touch 4 (32 GB, modelo n81ap, chip Apple A4, 256 MB de RAM,
+tela 640x960). Por dentro ele é:
+
+- Kernel Linux 6.17 adaptado para este aparelho (base do port
+  do iPhone 4, que usa o mesmo chip A4);
+- Alpine Linux ARMv7, uma distribuição leve, como base;
+- Uma interface própria, escrita em C, desenhada direto na tela
+  (sem copiar a Apple): ícones escuros, gestos, widgets, gaveta
+  de apps com pesquisa, temas e wallpapers trocáveis;
+- Drivers escritos para este hardware: botões, touch, Wi-Fi e
+  outros a caminho.
+
+A ideia: dar vida nova ao iPod com um sistema moderno, leve e
+personalizável, sem apagar o iOS dele.
+
+------------------------------------------------------------
+2. BOOT EM RAM: NADA É ESCRITO NO IPOD
+------------------------------------------------------------
+Este kit NÃO instala nada e NÃO escreve na memória interna
+(NAND) nem no bootloader do iPod. Tudo roda só na RAM:
+
+- Você põe o iPod em modo DFU (tela preta) ligado no notebook;
+- O notebook envia, pela USB, um carregador (OpeniBoot), o
+  kernel Linux e o sistema inteiro, tudo para a RAM;
+- O LuzOS roda a partir daí. Desligou, acabou: nada ficou
+  gravado no aparelho.
+
+COMO SAIR: segure Power + Home até aparecer a maçã. O iOS volta
+exatamente como estava, com suas músicas, fotos e jailbreak.
+Se travar em qualquer tela, o mesmo hard reset resolve.
+
+Consequência prática: arquivos criados dentro do LuzOS (notas,
+configurações, capturas) vivem na RAM e somem no reboot,
+enquanto não houver armazenamento permanente. É o preço da
+segurança nesta fase — e é de propósito.
+
+Antes de testar: bateria acima de 80%, cabo 30 pinos bom,
+notebook na tomada se puder, e backup do iPod feito (por
+precaução geral, não porque o kit escreva algo).
+
+------------------------------------------------------------
+3. COMO LIGAR: UM COMANDO SÓ (E O MODO MANUAL)
+------------------------------------------------------------
+Você precisa de um Linux live em pendrive (qualquer distribuição
+atual serve, ex.: Fedora ou Ubuntu) no notebook. Dentro dele:
+
+1. Baixe o zip do kit e extraia numa pasta NOVA (ex.: kit-v8).
+   Nunca misture com pasta de kit antigo.
+2. Abra o terminal nessa pasta e rode:
+
+       ./luzos-boot.sh
+
+3. Aperte Enter quando ele pedir, ponha o iPod em DFU e
+   assista. DFU é assim: iPod ligado no cabo, segure Power +
+   Home juntos por 10 segundos, solte só o Power e continue
+   segurando o Home por mais 5 segundos. A tela fica PRETA
+   (se aparecer a maçã, segurou demais; se aparecer cabo/iTunes,
+   é modo recovery, não DFU — tente de novo).
+
+O script faz o resto sozinho, mostrando o progresso em
+português: [1/6] confere os arquivos e hashes do kit (inclusive
+o tamanho certo do iBSS), [2/6] espera o iPod aparecer em DFU,
+[3/6] envia o carregador, [4/6] espera o OpeniBoot subir,
+[5/6] envia kernel + sistema e manda ligar, [6/6] testa a rede
+USB com um ping. Um log datado fica salvo na pasta logs/.
+
+Outros modos do script:
+- ./luzos-boot.sh --check   só confere os arquivos, sem tocar
+                             no iPod. Rode se tiver dúvida.
+- ./luzos-boot.sh --ping    testa a rede USB depois do boot
+                             (ping 172.16.1.1).
+- ./luzos-boot.sh --manual  modo antigo guiado: você digita os
+                             comandos no console do OpeniBoot
+                             (clcd_dump, !zImage-n81-dtb, kernel,
+                             !initramfs-ui-test.cpio.gz, initrd,
+                             boot). É a reserva se o automático
+                             travar no ritmo dos comandos.
+
+Se faltar alguma dependência no Linux live, o próprio script
+oferece instalar (ou rode ./instalar-dependencias-fedora.sh).
+
+Ao ligar, o LuzOS mostra por 12 segundos uma TELA DE
+DIAGNÓSTICO com o estado dos drivers, e depois entra na
+interface. Fotografe essa tela de perto — ela é o raio-x do
+teste (ver seção 10).
+
+------------------------------------------------------------
+4. O QUE FUNCIONA: PROVADO, EM TESTE, AGUARDANDO
+------------------------------------------------------------
+Sem maquiagem, o estado real na v8.0:
+
+PROVADO NO SEU APARELHO (testado e visto funcionando):
+- Boot do Linux em RAM via DFU + OpeniBoot;
+- Tela/display desenhando a interface;
+- Botões Home, Volume +/− e Power, incluindo navegar pela
+  interface só com botões, bloquear e desbloquear;
+- A interface renderizando (home, ícones, wallpaper, ajustes).
+
+EM TESTE NESTA VERSÃO (pronto no código, falta a prova):
+- TOUCH: o driver foi corrigido (o erro -EBUSY que matava ele
+  na v7.1 foi resolvido) e sua calibração está no kit. Se o
+  dedo responder, os gestos acordam junto.
+- WI-FI: o driver do chip Broadcom BCM4329 está no kernel com
+  o firmware do seu aparelho. Falta provar que o chip acorda,
+  lista redes e conecta.
+- REDE USB com o notebook (ping 172.16.1.1): simplificada
+  nesta versão; o teste diz se estabilizou.
+- Todos os apps novos da v8 desenhando e respondendo.
+
+AGUARDANDO DRIVER (ainda não funciona, e a tela avisa):
+- ÁUDIO: o codec é um Cirrus CS42L59; falta o barramento de
+  comunicação com ele. Sem som por enquanto — música local e
+  gravador mostram a interface, mas não tocam/gravam.
+- BRILHO REAL: o slider da central de controle é simulado
+  (rotulado "SIMULADO") até o driver de backlight existir.
+  A lanterna usa a tela em branco máximo.
+- BLUETOOTH: falta extrair o firmware .hcd do iOS; o ícone
+  existe, o rádio ainda não.
+- SPOTIFY: o app é a vitrine pronta (abas Conectar/Tocando/
+  Downloads). Tocar de verdade espera Wi-Fi + áudio provados,
+  conta Premium e um pareamento inicial com outro aparelho.
+  "Downloads" no Premium serão cache offline dentro do app,
+  não arquivos exportáveis. Nunca digite sua senha no app —
+  o fluxo oficial não pede senha dentro dele.
+
+------------------------------------------------------------
+5. TELA INICIAL, GAVETA E PESQUISA
+------------------------------------------------------------
+A tela inicial é enxuta de propósito: widgets no topo
+(relógio, bateria, música), só 8 apps favoritos grandes
+(Spotify, Terminal, Arquivos, Notas, Relógio, Temas, Wi-Fi,
+Ajustes) e o dock embaixo (Música, Fotos, Navegador e o
+botão de apps).
+
+Todos os 18 apps moram na GAVETA: deslize para cima na tela
+inicial ou toque no botão de grade de pontos no dock. No topo
+da gaveta há uma BARRA DE PESQUISA: toque nela, digite o começo
+do nome (ex.: "cal") e a lista filtra na hora — Calculadora
+aparece; Enter abre. A pesquisa ignora maiúsculas e acentos
+("wifi" acha Wi-Fi). O X limpa a busca. Deslizar para baixo,
+Home ou Esc volta para a tela inicial.
+
+Na primeira abertura aparece uma tela de BOAS-VINDAS guiando
+tema, nome do aparelho e o básico. O MODO NOTURNO automático
+escurece a interface entre 19h e 7h. Em Ajustes dá para ligar
+acessibilidade: fonte maior e contraste alto.
+
+------------------------------------------------------------
+6. GESTOS E BOTÕES
+------------------------------------------------------------
+Gestos (dependem do touch responder):
+- Deslizar de baixo para cima: voltar para a tela inicial /
+  desbloquear;
+- Deslizar de baixo e SEGURAR: recentes (cartões dos apps
+  abertos; tocar abre, deslizar o cartão para cima fecha);
+- Deslizar de cima para baixo: central de controle (Wi-Fi,
+  Bluetooth, lanterna, sliders de brilho e volume);
+- Deslizar da esquerda: voltar;
+- Na tela inicial, deslizar para cima: gaveta de apps;
+- Toque longo num ícone: menu rápido (Abrir / Recentes /
+  Fechar app);
+- Toque simples: abrir o app.
+
+Botões físicos (provados, funcionam mesmo sem touch):
+- HOME: acorda, desbloqueia e volta para a tela inicial;
+- VOLUME +/−: navega pela seleção nas listas e na home;
+  fora de listas, ajusta o volume com um indicador na tela;
+- POWER: bloqueia (tela apaga) e acorda para a tela de
+  bloqueio;
+- POWER + VOLUME juntos: captura de tela em PNG.
+
+Tela de bloqueio: relógio grande (3 estilos), data, notificações
+e atalhos. Home ou deslizar de baixo desbloqueia.
+
+------------------------------------------------------------
+7. OS APPS, UM POR UM
+------------------------------------------------------------
+- TERMINAL: terminal de verdade. Roda comandos reais do Linux
+  (ls, cat, iw, luzsys...), com histórico, teclado na tela com
+  símbolos de shell e rolagem. Não roda programas interativos
+  de tela cheia (vi, top). É aqui que o Wi-Fi de verdade mora
+  por enquanto (seção 8).
+- CALCULADORA: operações básicas com visor e teclas grandes.
+- NOTAS: notas em arquivos de texto de verdade (somem no
+  reboot, pois tudo é RAM).
+- RELÓGIO: alarme, cronômetro e timer.
+- LEITOR: lê TXT e EPUB simples. Um livro de teste já vem
+  dentro, em /root/livros/, para você abrir e folhear.
+- SNAKE e BLOCOS: joguinhos próprios (cobrinha e quebra-
+  blocos), bons para sentir a fluidez e o touch.
+- ARQUIVOS: navegar nas pastas, abrir texto e imagem, apagar
+  e renomear (com confirmação antes de apagar).
+- MÚSICA: biblioteca local com capa/fila; a interface está
+  pronta, o som espera o driver de áudio.
+- GRAVADOR: só a interface, rotulada "aguardando áudio".
+- FOTOS: galeria das imagens do sistema e capturas.
+- NAVEGADOR: leve, pensado para leitura (sites simples,
+  Wikipedia, blogs). Sites pesados com muito JavaScript
+  (YouTube, Instagram, banco) não são o alvo dele.
+- TEMAS: trocar tema e wallpaper (o padrão é o noite-violeta),
+  cores dinâmicas a partir do papel de parede, e exportar/
+  importar temas em arquivo .luztema para compartilhar.
+- AJUSTES: informações do aparelho e do sistema (LuzOS,
+  modelo, chip, memória, kernel real), acessibilidade,
+  modo noturno e preferências. Dá para exportar um backup
+  das configurações em arquivo .luzbackup.
+- WI-FI (ícone): por enquanto é vitrine honesta do estado;
+  conectar de verdade é pelo Terminal (próxima seção).
+- BLUETOOTH (ícone): aguardando firmware, ver seção 4.
+- SPOTIFY: vitrine pronta, aguardando Wi-Fi + áudio, seção 4.
+
+------------------------------------------------------------
+8. WI-FI PELO TERMINAL (LUZSYS)
+------------------------------------------------------------
+Abra o app Terminal e rode:
+
+    luzsys wifi scan
+
+Se o chip acordar, ele lista as redes com sinal e segurança.
+Para conectar:
+
+    luzsys wifi conectar NOME_DA_REDE SENHA
+
+A rede fica salva só com a chave derivada (a senha em si nunca
+é gravada). Redes WPA3 puras são recusadas com explicação —
+o chip é antigo e fala WPA2. Se o scan não listar nada ou der
+erro, fotografe a saída inteira: é exatamente a informação que
+diz onde o driver parou.
+
+Outros comandos úteis no Terminal:
+- luzos-diagnostico   gera um arquivo .txt com os logs do
+                       sistema (sem segredos; MAC mascarado),
+                       para mandar de volta;
+- dmesg               o diário do kernel, onde os drivers
+                       contam o que fizeram;
+- ip addr             mostra as interfaces de rede.
+
+------------------------------------------------------------
+9. TEMAS, BACKUP E DIAGNÓSTICO
+------------------------------------------------------------
+- TEMAS: no app Temas você troca wallpaper e tema, e pode
+  exportar um .luztema (tema + wallpaper) para outra pessoa
+  importar. O blur da interface é fraco e pré-calculado uma
+  vez a partir do wallpaper, para não pesar no processador.
+- BACKUP DE CONFIGURAÇÕES: exporta um .luzbackup com suas
+  preferências e temas, para restaurar depois.
+- DIAGNÓSTICO EM UM TOQUE: gera o relatório de logs acima.
+  É o arquivo para anexar quando algo der errado.
+
+Lembrete: como tudo roda em RAM, exporte o que quiser guardar
+antes de desligar — ou fotografe a tela.
+
+------------------------------------------------------------
+10. O QUE FOTOGRAFAR E MANDAR DE VOLTA
+------------------------------------------------------------
+Para eu saber exatamente o que funcionou, mande:
+1. A tela de diagnóstico dos primeiros 12 segundos, de perto
+   e inteira — principalmente a linha [touch] (sem -EBUSY é
+   bom sinal) e se existe um segundo input além dos botões;
+2. Um vídeo curto tocando nos 4 cantos e no centro, abrindo
+   um app com o dedo e tentando os gestos (recentes, central
+   de controle, gaveta);
+3. A gaveta com a pesquisa "cal" digitada;
+4. A saída de "luzsys wifi scan" no Terminal, listando redes
+   ou mostrando o erro;
+5. Qualquer tela estranha, travamento ou mensagem de erro,
+   do jeito que apareceu;
+6. O arquivo do luzos-diagnostico, se conseguir gerar;
+7. Se o ping 172.16.1.1 respondeu no notebook.
+
+------------------------------------------------------------
+11. ERROS COMUNS E O QUE FAZER
+------------------------------------------------------------
+- "Não detectou DFU": cabo/porta USB, ou o tempo dos botões.
+  Maçã = segurou demais; cabo/iTunes = recovery, não DFU.
+  Hard reset e tente de novo, com calma.
+- Script parou no meio: anote em qual passo [x/6] parou e
+  fotografe o terminal do notebook. O log em logs/ também
+  guarda isso. Tente ./luzos-boot.sh --manual.
+- Tela preta depois do boot: espere 1 minuto; se nada vier,
+  hard reset, rode de novo e fotografe até onde foi.
+- "booting linux" congelado: não deveria acontecer nesta
+  versão; se acontecer, foto e hard reset — o iOS volta.
+- Touch não responde: navegue pelos botões (Home/Volume) e
+  fotografe o diagnóstico. Não é seu dedo: é o driver, e a
+  foto diz onde ele parou.
+- Wi-Fi não lista redes: fotografe a saída do scan. O chip
+  pode não ter acordado; isso é informação, não fracasso.
+- Interface lenta ou engasgando: anote em qual tela. Fluidez
+  no A4 é parte do teste.
+- Qualquer medo: Power + Home até a maçã. Sempre funciona,
+  sempre volta ao iOS intacto.
+
+------------------------------------------------------------
+12. PRIVACIDADE: KIT PRIVADO, NÃO COMPARTILHAR
+------------------------------------------------------------
+Este zip é PRIVADO, só para o seu aparelho. Dentro dele vão
+arquivos extraídos do seu próprio iPod: o iBSS, os firmwares
+de Wi-Fi e touch e a calibração do seu touch, que é única do
+seu aparelho. Não compartilhe o zip nem o link do Drive.
+
+A versão pública/beta será filtrada: cada testador extrai os
+arquivos do próprio aparelho, sem blobs proprietários, sem sua
+calibração, sem números de série ou endereços MAC. O código
+nosso é aberto (drivers/kernel GPL-2.0, interface/temas MIT)
+quando você der o ok para publicar.
+
+------------------------------------------------------------
+RESUMO DE BOLSO
+------------------------------------------------------------
+./luzos-boot.sh, Enter, DFU, assistir. Fotografe o diagnóstico.
+Toque nos cantos, abra a gaveta, pesquise "cal", rode
+luzsys wifi scan no Terminal. Para sair: Power + Home até a
+maçã, iOS intacto. Boa sorte — este é o teste que decide se
+touch e Wi-Fi acordaram. 🍀

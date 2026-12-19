@@ -1,0 +1,26 @@
+# Firmware proprietario NUNCA entra no repo (extraia do seu aparelho)
+iBSS*
+*.dfu
+loco.bin
+loco-wapi.bin
+loco.txt
+*.mtprops
+*.hcd
+n81-touch-cal.bin
+*calibration*.bin
+brcmfmac*.bin
+brcmfmac*.txt
+private-firmware/
+extracao*/
+*.ipsw
+# Builds e kits
+build/
+*.zip
+*.cpio.gz
+zImage*
+*.dtb
+*.o
+*.ko
+# Pessoal
+*.log
+.DS_Store

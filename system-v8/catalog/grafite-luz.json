@@ -1,0 +1,12 @@
+{
+  "name": "Grafite Luz",
+  "autor": "LuzOS",
+  "descricao": "Grafite neutro com feixe de luz fria",
+  "bg1": "#101216",
+  "bg2": "#232833",
+  "bg3": "#7fd4ff",
+  "accent": "#7fd4ff",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "wallpapers/grafite-luz.ppm"
+}

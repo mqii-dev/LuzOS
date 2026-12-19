@@ -1,0 +1,10 @@
+{
+  "name": "Lagoa",
+  "bg1": "#102a5c",
+  "bg2": "#266e96",
+  "bg3": "#f4a460",
+  "accent": "#000000",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "../wallpapers/lagoa.ppm"
+}

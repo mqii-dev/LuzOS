@@ -1,0 +1,12 @@
+{
+  "name": "Aurora Escura",
+  "autor": "LuzOS",
+  "descricao": "Verde-azulado profundo, clima de aurora",
+  "bg1": "#06231f",
+  "bg2": "#0d4a3a",
+  "bg3": "#57e6a9",
+  "accent": "#57e6a9",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "wallpapers/aurora-escura.ppm"
+}

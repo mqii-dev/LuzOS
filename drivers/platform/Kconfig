@@ -1,0 +1,27 @@
+# Fragmento Kconfig proposto (NAO aplicado a arvore principal).
+# Uso futuro in-tree: gpio em drivers/gpio/Kconfig, clk em
+# drivers/clk/Kconfig (ou um drivers/clk/apple/Kconfig novo).
+# Para teste em RAM sem modulos no initramfs, usar =y (ver
+# ../config/n81-platform.config).
+
+config GPIO_APPLE_S5L8930
+	tristate "Apple S5L8930 GPIO (iPod touch 4 / n81ap, esqueleto)"
+	depends on GPIOLIB && OF
+	select GPIOLIB_IRQCHIP
+	help
+	  GPIO minimo do A4/S5L8930 a partir do modelo do OpeniBoot
+	  plat-a4: 1 registrador por pino em 0xBFA00000, IRQ agregada
+	  0x74. Saida e IRQ nascem desligadas (parametros
+	  allow_output/enable_irq/allow_irq_writes, padrao 0) para o
+	  primeiro teste em RAM ser so leitura dos botoes.
+	  NAO testado em hardware.
+
+config CLK_APPLE_S5L8930_PMGR
+	tristate "Apple S5L8930 PMGR clock-gates (esqueleto)"
+	depends on COMMON_CLK && OF
+	help
+	  Clock-gates do PMGR (0xBF100000 + 0x1010, gates 0x00-0x3F)
+	  a partir do OpeniBoot plat-a4. Todos os gates levam
+	  CLK_IGNORE_UNUSED e disable() e' no-op ate allow_disable=1,
+	  para nao desligar o que o bootloader deixou ligado.
+	  Taxas sao placeholder (pai osc24M). NAO testado em hardware.

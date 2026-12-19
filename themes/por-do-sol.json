@@ -1,0 +1,9 @@
+{
+  "name": "Por do Sol",
+  "bg1": "#2b1055",
+  "bg2": "#7597de",
+  "bg3": "#ff9a5a",
+  "accent": "#ffb35c",
+  "dark": 1,
+  "clock_scale": 15
+}

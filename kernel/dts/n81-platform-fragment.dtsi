@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Fragmento DTS PROPOSTO: plataforma minima S5L8930 (PMGR gates +
+ * GPIO + botoes) para o n81ap. NAO aplicado ao DTS do kit, NAO
+ * testado em hardware. Todos os nos status = "disabled": habilitar
+ * UM por vez em teste RAM dedicado, na ordem PMGR (so leitura dos
+ * gates) -> GPIO (polling dos botoes) -> gpio-keys (IRQ, fase
+ * posterior). Ver ../README.md para o plano e criterios de parada.
+ *
+ * Enderecos/IRQs: OpeniBoot plat-a4 (arquivo:linha no README).
+ * Uso futuro: incluir apos o s5l8930.dtsi no DTS n81 (precisa dos
+ * labels vic3 e osc24M de la).
+ */
+
+/ {
+	soc {
+		/*
+		 * Clock-gates do PMGR: janela dos gates apenas
+		 * (PMGR 0xBF100000 + 0x1010, 64 gates x 4 bytes),
+		 * para nao sobrepor o timer em 0xBF102000.
+		 * clocks = <&pmgr GATE> com GATE = indice 0x00-0x3F.
+		 * Taxa devolvida e' placeholder (pai osc24M).
+		 */
+		pmgr: clock-controller@bf101010 {
+			compatible = "apple,s5l8930-pmgr-gates";
+			reg = <0xbf101010 0x100>;
+			#clock-cells = <1>;
+			clocks = <&osc24M>; /* TODO: pai/taxa reais */
+			clock-names = "parent";
+			status = "disabled";
+		};
+
+		/*
+		 * GPIO: base 0xBFA00000, IRQ agregada 0x74 =
+		 * VIC3 linha 20 (0x74 - 3*32). Tamanho 0x1000 e'
+		 * proposta (precisa alcancar GPIOIC_INT em +0xC00);
+		 * tamanho real do bloco e' TODO. apple,ngpio 176 =
+		 * tamanho da tabela de reset do OpeniBoot
+		 * (NUM_GPIO diz 276 -- divergencia nao resolvida).
+		 *
+		 * clocks NAO ligado de proposito: o gate citado
+		 * (0x2C) colide com o do SPI1 no OpeniBoot; ligar
+		 * so depois de confirmar com o dump de gates.
+		 * Exemplo futuro: clocks = <&pmgr 0x2c>;
+		 */
+		gpio: gpio@bfa00000 {
+			compatible = "apple,s5l8930-gpio";
+			reg = <0xbfa00000 0x1000>;
+			interrupt-parent = <&vic3>;
+			interrupts = <20>;
+			gpio-controller;
+			#gpio-cells = <2>;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			apple,ngpio = <176>;
+			status = "disabled";
+		};
+
+	};
+
+	/*
+	 * Botoes: pinos GPIO 0-3, ativo-baixo
+	 * (OpeniBoot buttons.h:6-10, buttons.c:6-11;
+	 * HOLD = power/sleep). So habilitar depois que o
+	 * polling via GPIO cdev confirmar os niveis e a
+	 * IRQ por pino for ligada (enable_irq=1 +
+	 * allow_irq_writes=1). Debounce e' chute inicial.
+	 */
+	gpio-keys {
+		compatible = "gpio-keys";
+		status = "disabled";
+
+		home {
+			label = "Home";
+			linux,code = <102>; /* KEY_HOME */
+			gpios = <&gpio 0 1>; /* GPIO_ACTIVE_LOW */
+			debounce-interval = <20>; /* TODO: medir */
+		};
+		power {
+			label = "Power";
+			linux,code = <116>; /* KEY_POWER */
+			gpios = <&gpio 1 1>;
+			debounce-interval = <20>;
+		};
+		volume-up {
+			label = "Volume Up";
+			linux,code = <115>; /* KEY_VOLUMEUP */
+			gpios = <&gpio 2 1>;
+			debounce-interval = <20>;
+		};
+		volume-down {
+			label = "Volume Down";
+			linux,code = <114>; /* KEY_VOLUMEDOWN */
+			gpios = <&gpio 3 1>;
+			debounce-interval = <20>;
+		};
+	};
+};

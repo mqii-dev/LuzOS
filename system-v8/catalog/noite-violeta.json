@@ -1,0 +1,12 @@
+{
+  "name": "Noite Violeta",
+  "autor": "LuzOS",
+  "descricao": "Padrao do LuzOS: violeta escuro, destaque quente",
+  "bg1": "#160a2e",
+  "bg2": "#3b1663",
+  "bg3": "#e87848",
+  "accent": "#b388ff",
+  "dark": 1,
+  "clock_scale": 16,
+  "wallpaper": "wallpapers/noite-violeta.ppm"
+}

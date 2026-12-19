@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Fragmento DTS PROPOSTO para os drivers do n81 (iPod touch 4).
+ * NAO aplicado ao DTS do kit de primeiro boot, NAO testado em hardware.
+ * Todos os nos estao status = "disabled" e com reg placeholder 0x0:
+ * enderecos, IRQs, GPIOs, clocks e pinctrl do S5L8930/n81 ainda
+ * precisam ser confirmados (OpeniBoot plat-a4, device tree do iOS,
+ * logs do primeiro boot RAM). Ver ../research/*.md para fontes e
+ * para o que e fato vs inferencia vs chute.
+ *
+ * Uso futuro: incluir apos o s5l8930.dtsi no DTS n81, preencher os
+ * TODOs um subsistema por vez, habilitar um no por teste em RAM.
+ * Verificacao feita: sintaxe compilada com dtc 1.7 incluindo este
+ * fragmento num DTS de teste em /tmp (ver ../VERIFICACAO.md).
+ */
+
+/ {
+	soc {
+		/*
+		 * TODO(display): driver CLCD/DSI proprio ainda nao existe.
+		 * Ate la, manter chosen/simple-framebuffer@0xf700000 do DTS
+		 * atual (endereco CHUTE herdado do n90, confirmar).
+		 * No futuro: clcd + mipi-dsi + panel 640x960 + backlight.
+		 */
+		display-controller {
+			compatible = "apple,s5l8930-clcd"; /* proposto, sem driver */
+			/* FATO (OpeniBoot clcd.h): DISPLAY_PIPE 0x89000000,
+			 * CLCD 0x89200000, DSIM 0x89500000. Tamanhos a confirmar.
+			 * Scanout NAO e fixo: memalign no heap, ponteiro em
+			 * DISPLAY_PIPE+0x4044 -- medir com clcd_dump no oibc
+			 * antes do boot; simplefb@0xf700000 e chute. */
+			reg = <0x89200000 0x1000>;
+			status = "disabled";
+		};
+
+		/*
+		 * TODO(wifi/sdio): controlador SDIO do A4 + brcmfmac.
+		 * brcmfmac ja suporta a familia BCM4329 via SDIO, mas falta
+		 * o host controller S5L8930 (ou provar que sdhci-s3c serve),
+		 * clocks, IRQ, DMA e GPIOs power/reset/wake do chip.
+		 * Firmware local: loco.bin/loco.txt com os nomes que o
+		 * brcmfmac pedir; nunca versionar os blobs.
+		 */
+		mmc {
+			compatible = "apple,s5l8930-sdio"; /* proposto; avaliar sdhci-s3c */
+			/* FATO (OpeniBoot plat-a4): SDIO 0x80000000, IRQ global
+			 * 0x26 (VIC1 linha 6), clock-gate 0x24, reset do chip
+			 * GPIO port0/pin6. Layout SDHCI + CONTROL2/3/4 Samsung:
+			 * inferencia forte de que sdhci-s3c serve como glue. */
+			reg = <0x80000000 0x1000>; /* TODO: tamanho real do bloco */
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+
+			wifi@1 {
+				compatible = "brcm,bcm4329-fmac";
+				reg = <1>;
+				status = "disabled";
+				/* TODO: reset/wake gpios, clock, nvram local */
+			};
+		};
+
+		/*
+		 * TODO(touch): controlador multitouch Apple/Zephyr N1F55,1.
+		 * Barramento fisico (SPI/I2C), chip-select/endereco, IRQ e
+		 * reset ainda nao confirmados. Firmware do N81.mtprops e
+		 * proprietario e fica fora do repo.
+		 */
+		touch-controller {
+			compatible = "apple,n81-zephyr-touch"; /* proposto */
+			reg = <0x0 0x0>; /* TODO: bus/endereco; candidatos SPI
+			 * 0x82000000..0x82400000 IRQ 0x1D..0x21 (OpeniBoot),
+			 * protocolo provavel SPI+ATN+upload de firmware,
+			 * geracao N1F55,1 pode diferir do Zephyr2/Z2 */
+			status = "disabled";
+			/* TODO: interrupt-parent/interrupts, reset-gpios */
+			touchscreen-size-x = <640>;
+			touchscreen-size-y = <960>;
+		};
+
+		/*
+		 * TODO(gpio-keys): Home/volume/power. GPIOs a confirmar no
+		 * OpeniBoot plat-a4/buttons.c e no hardware; sem driver
+		 * GPIO/pinctrl do S5L8930 na arvore, isto nao liga ainda.
+		 */
+		gpio-keys {
+			compatible = "gpio-keys";
+			status = "disabled";
+			/* TODO: botoes com gpios confirmados, um por vez */
+		};
+	};
+
+	/*
+	 * TODO(bluetooth): filho serdev de um UART do S5L8930.
+	 * uart0 (0x82500000, apple,s5l-uart) e o unico UART no DTSI hoje
+	 * e provavelmente e console; NAO assumir que e o UART do BT.
+	 * Firmware .hcd ainda nao extraido; nao inventar nome.
+	 * Exemplo futuro, apos confirmar qual UART e os GPIOs:
+	 *
+	 * &uartX {
+	 *	bluetooth {
+	 *		compatible = "brcm,bcm4329-bt";
+	 *		status = "disabled";
+	 *		// TODO: shutdown/device-wake/host-wake gpios, clock
+	 *	};
+	 * };
+	 */
+};

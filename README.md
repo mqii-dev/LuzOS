@@ -28,14 +28,17 @@ escuros, cores dinâmicas tiradas do papel de parede, relógio gigante,
 gestos modernos e blur fraquinho e leve, do jeitinho que um processador
 de 2010 aguenta sem chorar.
 
-> ⚠️ **Ainda não é um lançamento.** O código-fonte ainda não foi publicado.
-> Este repositório é o cartaz na parede: algo está nascendo aqui. 👀
+> ⚠️ **Ainda não é um lançamento.** O código-fonte e a documentação
+> estão publicados para estudo e colaboração, mas o sistema segue em
+> teste em RAM, sem instalador e sem kit pronto para baixar.
 
 ## A interface
 
 ![Interface do LuzOS](assets/interface.svg)
 
-- 🏠 **Tela inicial** com relógio grande, widgets e dock fosco
+- 🏠 **Tela inicial enxuta** com relógio grande, widgets, poucos
+  favoritos grandes e dock fosco
+- 🔎 **Gaveta de apps com barra de pesquisa**: digite e ache qualquer app
 - 👆 **Gestos** estilo celular moderno: deslizar para voltar, recentes
   com cartões que seguem o dedo, central de controle que desce da borda
 - 🎨 **Temas exportáveis** e cores dinâmicas a partir do papel de parede
@@ -63,7 +66,7 @@ de 2010 aguenta sem chorar.
 | Interface desenhando na tela | ✅ Funcionando |
 | Botões físicos (Home, Volume, Power) | ✅ Funcionando |
 | Terminal com comandos reais | ✅ Funcionando |
-| Touch | 🧪 Em teste, com calibração real do aparelho |
+| Touch | 🧪 Driver sobe, mas trava no bringup (SPI sem resposta) |
 | Wi-Fi | 🧪 Em teste |
 | Bluetooth | 🔜 A caminho |
 | Áudio | 🔜 A caminho |
@@ -82,7 +85,7 @@ com uma cara nova. ✨
 ## Acompanhe
 
 - ⭐ Dê uma estrela para acompanhar o nascimento do LuzOS
-- 👀 Fique de olho: quando o código abrir, vai ser aqui
+- 🧪 Beta em breve: procurando testadores com iPod touch 4
 
 <div align="center">
 
@@ -118,15 +121,17 @@ icons, dynamic colors pulled from the wallpaper, a giant clock, modern
 gestures, and a weak, lightweight blur — just the way a 2010 processor
 can handle without crying.
 
-> ⚠️ **This is not a release yet.** The source code has not been
-> published. This repository is the poster on the wall: something is
-> being born here. 👀
+> ⚠️ **This is not a release yet.** The source code and documentation
+> are published for study and collaboration, but the system is still
+> being tested in RAM, with no installer and no ready-to-download kit.
 
 ## The interface
 
 ![LuzOS interface](assets/interface.svg)
 
-- 🏠 **Home screen** with a big clock, widgets, and a frosted dock
+- 🏠 **Lean home screen** with a big clock, widgets, a few large
+  favorites, and a frosted dock
+- 🔎 **App drawer with a search bar**: type to find any app
 - 👆 **Gestures** like a modern phone: swipe to go back, recents with
   cards that follow your finger, a control center that slides down
   from the edge
@@ -156,7 +161,7 @@ can handle without crying.
 | Interface drawing on screen | ✅ Working |
 | Physical buttons (Home, Volume, Power) | ✅ Working |
 | Terminal with real commands | ✅ Working |
-| Touch | 🧪 Being tested, with the device's real calibration |
+| Touch | 🧪 Driver loads, but stalls in bringup (SPI gets no reply) |
 | Wi-Fi | 🧪 Being tested |
 | Bluetooth | 🔜 On the way |
 | Audio | 🔜 On the way |
@@ -175,7 +180,7 @@ with a brand-new face. ✨
 ## Follow along
 
 - ⭐ Star this repository to follow the birth of LuzOS
-- 👀 Keep an eye out: when the code opens up, it will be here
+- 🧪 Beta soon: looking for testers with an iPod touch 4
 
 <div align="center">
 
@@ -198,7 +203,8 @@ with a brand-new face. ✨
 
 **Em teste:**
 
-- Touch: driver com calibração real, com um conflito de endereço sendo corrigido
+- Touch: o driver sobe e cria o dispositivo de entrada, mas trava no
+  bringup porque o SPI não recebe resposta do chip — próximo alvo
 - Wi-Fi
 - Rede USB
 
@@ -219,9 +225,11 @@ with a brand-new face. ✨
 - brcmfmac para o BCM4329
 - librespot planejado para o Spotify
 
-## Tutorial / Como testar (quando os arquivos forem publicados)
+## Tutorial / Como testar
 
-> ⚠️ Os arquivos ainda **não** foram publicados. Eles serão filtrados antes da publicação — nenhum código-fonte, kit, blob ou calibração está disponível neste repositório por enquanto.
+> ⚠️ O código-fonte e a documentação estão neste repositório. Kits
+> prontos ainda não: nenhum blob proprietário ou calibração entra aqui —
+> cada pessoa extrai os arquivos do próprio aparelho.
 
 ### O que você precisa
 
@@ -231,7 +239,7 @@ with a brand-new face. ✨
 - Backup do aparelho feito antes de começar
 - Bateria acima de 80%
 
-Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
+O passo a passo, em linhas gerais:
 
 1. Extraia do **seu próprio aparelho** o iBSS, os firmwares e a calibração. Nunca baixe blobs de terceiros.
 2. Prepare o computador com um Linux live em pendrive (qualquer distribuição atual, ex.: Fedora ou Ubuntu) e conecte o iPod touch 4 com o cabo de 30 pinos e inicie o OpeniBoot.
@@ -253,7 +261,8 @@ Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
 
 **In testing:**
 
-- Touch: driver with real calibration, with an address conflict being fixed
+- Touch: the driver loads and creates the input device, but stalls in
+  bringup because SPI gets no reply from the chip — next target
 - Wi-Fi
 - USB networking
 
@@ -274,9 +283,11 @@ Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
 - brcmfmac for the BCM4329
 - librespot planned for Spotify
 
-## Tutorial / How to test (once the files are published)
+## Tutorial / How to test
 
-> ⚠️ The files have **not** been published yet. They will be filtered before publication — no source code, kits, blobs or calibration data are available in this repository for now.
+> ⚠️ The source code and documentation are in this repository. Ready
+> kits are not, yet: no proprietary blobs or calibration data live
+> here — everyone extracts those files from their own device.
 
 ### What you need
 
@@ -286,10 +297,52 @@ Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
 - A backup of the device made before you start
 - Battery above 80%
 
-Once the files are published, the steps will look roughly like this:
+The steps, in broad strokes:
 
 1. Extract the iBSS, firmwares and calibration from **your own device**. Never download blobs from third parties.
 2. Prepare the computer with a Linux live USB (any current distro, e.g. Fedora or Ubuntu) and connect the iPod touch 4 with the 30-pin cable.
 3. Put the device in DFU mode and boot in RAM via OpeniBoot.
 4. The boot happens in RAM only, **without writing to the NAND**.
 5. To go back to iOS, just do a hard reset.
+
+---
+
+## Código e documentação neste repositório
+
+| Pasta | O que tem |
+|---|---|
+| `ui/` | Interface LuzOS em C (home enxuta, gaveta com pesquisa, gestos, Terminal) |
+| `apps/` | Apps da v8: calculadora, notas, relógio, leitor, jogos, arquivos, música |
+| `system-v8/` | `luzsys`: Wi-Fi pela interface, temas, backup e diagnóstico |
+| `drivers/` | Drivers e pesquisa (touch, GPIO/PMGR, display, Wi-Fi, Bluetooth) |
+| `kernel/` | DTS, configs e patches do kernel para o n81ap |
+| `tools/` | Boot de um comando (`luzos-boot.sh`) e utilitários |
+| `docs/` | Como funciona, roadmap v8, estudo de dual boot e estado honesto |
+| `themes/` | Temas exportáveis |
+
+Licenças: GPL-2.0 para drivers/kernel e MIT para interface, temas e
+arte — ver `LICENSE` e `docs/licencas-e-creditos.md`.
+
+> Nenhum firmware proprietário, iBSS ou calibração de aparelho entra
+> neste repositório. O script `tools/verificar-sem-blobs.sh` falha se
+> algum tentar entrar.
+
+## Code and documentation in this repository
+
+| Folder | What's inside |
+|---|---|
+| `ui/` | LuzOS interface in C (lean home, drawer with search, gestures, Terminal) |
+| `apps/` | v8 apps: calculator, notes, clock, reader, games, files, music |
+| `system-v8/` | `luzsys`: Wi-Fi from the interface, themes, backup, diagnostics |
+| `drivers/` | Drivers and research (touch, GPIO/PMGR, display, Wi-Fi, Bluetooth) |
+| `kernel/` | DTS, configs and kernel patches for the n81ap |
+| `tools/` | One-command boot (`luzos-boot.sh`) and utilities |
+| `docs/` | How it works, v8 roadmap, dual-boot study and honest status |
+| `themes/` | Exportable themes |
+
+Licenses: GPL-2.0 for drivers/kernel and MIT for the interface, themes
+and art — see `LICENSE` and `docs/licencas-e-creditos.md`.
+
+> No proprietary firmware, iBSS or device calibration data enters this
+> repository. The `tools/verificar-sem-blobs.sh` script fails if any
+> tries to.
