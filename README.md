@@ -184,6 +184,8 @@ with a brand-new face. ✨
 *Made with patience, coffee, and an iPod that refuses to retire.*
 
 </div>
+
+
 ## O que funciona hoje
 
 **Provado no aparelho:**
