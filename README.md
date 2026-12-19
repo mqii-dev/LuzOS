@@ -11,6 +11,8 @@
 ![Base](https://img.shields.io/badge/base-Alpine%20Linux-4dd8ff)
 ![RAM](https://img.shields.io/badge/RAM-256%20MB-7dff9a)
 
+**[Português](#luzos-)** · **[English](#luzos--english)** 👇
+
 </div>
 
 ---
@@ -87,5 +89,98 @@ com uma cara nova. ✨
 **LuzOS — luz nova num aparelho antigo.** 💜
 
 *Feito com paciência, café e um iPod que se recusa a aposentar.*
+
+</div>
+
+---
+
+<div align="center">
+
+# LuzOS ✨ — English
+
+**A lightweight Linux system, with a face of its own, being born on a 2010 iPod touch 4.**
+
+![Status](https://img.shields.io/badge/status-in%20development-8b7bff)
+![Device](https://img.shields.io/badge/device-iPod%20touch%204-ff7ad9)
+![Base](https://img.shields.io/badge/base-Alpine%20Linux-4dd8ff)
+![RAM](https://img.shields.io/badge/RAM-256%20MB-7dff9a)
+
+</div>
+
+## What is this?
+
+**LuzOS** is a Linux-based operating system built from scratch to bring
+an **iPod touch 4** back to life — that little 2010 device with 256 MB
+of RAM that the world forgot, but we didn't. 💜
+
+No copying anyone else: the interface has its own identity, with dark
+icons, dynamic colors pulled from the wallpaper, a giant clock, modern
+gestures, and a weak, lightweight blur — just the way a 2010 processor
+can handle without crying.
+
+> ⚠️ **This is not a release yet.** The source code has not been
+> published. This repository is the poster on the wall: something is
+> being born here. 👀
+
+## The interface
+
+![LuzOS interface](assets/interface.svg)
+
+- 🏠 **Home screen** with a big clock, widgets, and a frosted dock
+- 👆 **Gestures** like a modern phone: swipe to go back, recents with
+  cards that follow your finger, a control center that slides down
+  from the edge
+- 🎨 **Exportable themes** and dynamic colors from the wallpaper
+- 🖼️ **Original wallpapers** — the default one is called *noite-violeta*
+  ("violet night")
+- 💻 **A real terminal**, running real system commands
+- 🎵 **A Spotify client** (Connect) designed to play on the iPod itself
+- ⚙️ **Settings** with real device information
+
+## The device
+
+| | |
+|---|---|
+| 📱 Device | iPod touch 4 (32 GB) |
+| 🧠 Processor | Apple A4 (Cortex-A8) |
+| 💾 Memory | 256 MB of RAM |
+| 🖥️ Display | 640 × 960 |
+| 🐧 Base | Alpine Linux |
+| 🎂 Age | Released in 2010 — and still breathing |
+
+## How is it going?
+
+| Part | Status |
+|---|---|
+| Linux booting in RAM | ✅ Working |
+| Interface drawing on screen | ✅ Working |
+| Physical buttons (Home, Volume, Power) | ✅ Working |
+| Terminal with real commands | ✅ Working |
+| Touch | 🧪 Being tested, with the device's real calibration |
+| Wi-Fi | 🧪 Being tested |
+| Bluetooth | 🔜 On the way |
+| Audio | 🔜 On the way |
+| Permanent install (dual boot) | 🔮 A dream for a future stable version |
+
+Every line in this table only becomes ✅ after being proven on the real
+device. No empty promises. 🤝
+
+## Why?
+
+Because good hardware doesn't deserve to become e-waste just for getting
+old. Because 256 MB can still run a lot when the system is made with
+care. And because it's way too much fun to watch a 2010 iPod wake up
+with a brand-new face. ✨
+
+## Follow along
+
+- ⭐ Star this repository to follow the birth of LuzOS
+- 👀 Keep an eye out: when the code opens up, it will be here
+
+<div align="center">
+
+**LuzOS — new light on an old device.** 💜
+
+*Made with patience, coffee, and an iPod that refuses to retire.*
 
 </div>
