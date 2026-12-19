@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560">
+  <defs>
+    <linearGradient id="wp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#160a2e"/><stop offset="1" stop-color="#0b1e3a"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7ad9"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#4dd8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" fill="#0d0d16"/>
+  <!-- Home -->
+  <g transform="translate(90,40)">
+    <rect width="300" height="480" rx="42" fill="#05050a" stroke="#3d3757" stroke-width="3"/>
+    <rect x="14" y="14" width="272" height="452" rx="32" fill="url(#wp)"/>
+    <path d="M14 360 Q150 290 286 340 L286 466 L14 466 Z" fill="#3b1d6e" opacity=".75"/>
+    <path d="M14 390 Q150 325 286 372" fill="none" stroke="url(#arc)" stroke-width="3"/>
+    <text x="150" y="105" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#fff">21:47</text>
+    <text x="150" y="132" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#cfc6ff">sexta-feira, 18 de dezembro</text>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#e8e2ff" text-anchor="middle">
+      <rect x="38" y="165" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="64" y="232">Música</text>
+      <rect x="104" y="165" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="130" y="232">Fotos</text>
+      <rect x="170" y="165" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="196" y="232">Wi-Fi</text>
+      <rect x="236" y="165" width="40" height="52" rx="15" fill="#1d1d2b"/>
+      <rect x="38" y="248" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="64" y="315">Terminal</text>
+      <rect x="104" y="248" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="130" y="315">Spotify</text>
+      <rect x="170" y="248" width="52" height="52" rx="15" fill="#1d1d2b"/><text x="196" y="315">Temas</text>
+      <rect x="236" y="248" width="40" height="52" rx="15" fill="#1d1d2b"/>
+    </g>
+    <circle cx="64" cy="191" r="12" fill="#ff5f8f"/><circle cx="130" cy="191" r="12" fill="#ffb84d"/>
+    <circle cx="196" cy="191" r="12" fill="#4dd8ff"/><circle cx="64" cy="274" r="12" fill="#7dff9a"/>
+    <circle cx="130" cy="274" r="12" fill="#1ed760"/><circle cx="196" cy="274" r="12" fill="#b7a6ff"/>
+    <rect x="34" y="395" width="232" height="56" rx="20" fill="#ffffff" opacity=".14"/>
+    <rect x="105" y="455" width="90" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+  </g>
+  <text x="240" y="548" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Tela inicial</text>
+  <!-- Recentes -->
+  <g transform="translate(490,40)">
+    <rect width="300" height="480" rx="42" fill="#05050a" stroke="#3d3757" stroke-width="3"/>
+    <rect x="14" y="14" width="272" height="452" rx="32" fill="url(#wp)"/>
+    <text x="36" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#fff">Recentes</text>
+    <g>
+      <rect x="34" y="90" width="150" height="270" rx="22" fill="#241547" stroke="#8b7bff" stroke-width="2"/>
+      <rect x="130" y="120" width="150" height="270" rx="22" fill="#10283f" stroke="#4dd8ff" stroke-width="2"/>
+      <text x="109" y="130" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Spotify</text>
+      <circle cx="109" cy="215" r="38" fill="#1ed760" opacity=".9"/>
+      <text x="205" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">Terminal</text>
+      <text x="205" y="215" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#7dff9a">$ luzos --oi</text>
+    </g>
+    <rect x="105" y="455" width="90" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+  </g>
+  <text x="640" y="548" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Recentes com gestos</text>
+  <!-- Central -->
+  <g transform="translate(890,40)">
+    <rect width="300" height="480" rx="42" fill="#05050a" stroke="#3d3757" stroke-width="3"/>
+    <rect x="14" y="14" width="272" height="452" rx="32" fill="#151522"/>
+    <text x="36" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#fff">Central de controle</text>
+    <g>
+      <circle cx="70" cy="115" r="30" fill="#2b6cff"/><circle cx="150" cy="115" r="30" fill="#8b7bff"/><circle cx="230" cy="115" r="30" fill="#ff5f8f"/>
+      <rect x="36" y="175" width="228" height="64" rx="20" fill="#222233"/>
+      <text x="56" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#cfc6ff">Brilho</text>
+      <rect x="56" y="216" width="188" height="8" rx="4" fill="#3a3a52"/><rect x="56" y="216" width="130" height="8" rx="4" fill="#ffd84d"/>
+      <rect x="36" y="260" width="228" height="64" rx="20" fill="#222233"/>
+      <text x="56" y="288" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#cfc6ff">Volume</text>
+      <rect x="56" y="301" width="188" height="8" rx="4" fill="#3a3a52"/><rect x="56" y="301" width="95" height="8" rx="4" fill="#4dd8ff"/>
+      <rect x="36" y="345" width="228" height="64" rx="20" fill="#222233"/>
+      <text x="150" y="384" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#fff">♪ Tocando agora</text>
+    </g>
+    <rect x="105" y="455" width="90" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+  </g>
+  <text x="1040" y="548" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#fff">Central de controle</text>
+</svg>

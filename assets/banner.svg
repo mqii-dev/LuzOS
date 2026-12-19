@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12081f"/>
+      <stop offset=".55" stop-color="#2b1055"/>
+      <stop offset="1" stop-color="#0b1e3a"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7ad9"/>
+      <stop offset=".5" stop-color="#8b7bff"/>
+      <stop offset="1" stop-color="#4dd8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="190" fill="#8b7bff" opacity=".16"/>
+  <circle cx="120" cy="390" r="170" fill="#ff7ad9" opacity=".12"/>
+  <path d="M-40 330 Q 320 190 640 300 T 1320 250" fill="none" stroke="url(#arc)" stroke-width="5" opacity=".85"/>
+  <path d="M-40 365 Q 320 230 640 335 T 1320 290" fill="none" stroke="url(#arc)" stroke-width="3" opacity=".45"/>
+  <path d="M-40 295 Q 320 160 640 265 T 1320 215" fill="none" stroke="url(#arc)" stroke-width="2" opacity=".3"/>
+  <text x="90" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="96" font-weight="800" fill="#ffffff">Luz<tspan fill="#b7a6ff">OS</tspan></text>
+  <text x="94" y="205" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#d9d2ff">Um sistema Linux leve, com cara própria,</text>
+  <text x="94" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#d9d2ff">nascendo num iPod touch 4 de 2010.</text>
+  <rect x="94" y="280" width="210" height="44" rx="22" fill="#ffffff" opacity=".12"/>
+  <text x="199" y="309" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">EM BREVE ✨</text>
+  <g transform="translate(1010,55)">
+    <rect x="0" y="0" width="170" height="310" rx="34" fill="#0a0a12" stroke="#4a4366" stroke-width="3"/>
+    <rect x="12" y="14" width="146" height="282" rx="24" fill="#1b0f33"/>
+    <path d="M12 220 Q 85 165 158 205 L158 296 L12 296 Z" fill="#3b1d6e" opacity=".8"/>
+    <path d="M12 245 Q 85 195 158 232" fill="none" stroke="url(#arc)" stroke-width="3"/>
+    <text x="85" y="92" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" fill="#fff">21:47</text>
+    <text x="85" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#cfc6ff">sexta, 18 de dez</text>
+    <g>
+      <rect x="28" y="140" width="34" height="34" rx="10" fill="#ff5f8f"/>
+      <rect x="68" y="140" width="34" height="34" rx="10" fill="#ffb84d"/>
+      <rect x="108" y="140" width="34" height="34" rx="10" fill="#4dd8ff"/>
+      <rect x="28" y="182" width="34" height="34" rx="10" fill="#7dff9a"/>
+      <rect x="68" y="182" width="34" height="34" rx="10" fill="#b7a6ff"/>
+      <rect x="108" y="182" width="34" height="34" rx="10" fill="#ff7ad9"/>
+    </g>
+    <rect x="55" y="278" width="60" height="5" rx="2.5" fill="#fff" opacity=".8"/>
+  </g>
+</svg>
