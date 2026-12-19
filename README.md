@@ -184,3 +184,110 @@ with a brand-new face. ✨
 *Made with patience, coffee, and an iPod that refuses to retire.*
 
 </div>
+## O que funciona hoje
+
+**Provado no aparelho:**
+
+- Boot em RAM via DFU + OpeniBoot, provado no aparelho
+- Interface LuzOS com gestos desenhada
+- Botões Home, Volume e Power funcionando
+- Terminal real
+- Tela de diagnóstico
+
+**Em teste:**
+
+- Touch: driver com calibração real, com um conflito de endereço sendo corrigido
+- Wi-Fi
+- Rede USB
+
+**A caminho:**
+
+- Bluetooth (ainda falta o firmware `.hcd`)
+- Áudio CS42L59
+- Spotify Connect
+
+## O que estamos usando
+
+- Alpine Linux ARMv7
+- Kernel Linux 6.17 (fork apple-n90 adaptado para n81ap)
+- OpeniBoot (fork archeYR)
+- limera1n via syringe/loadibec
+- iBSS do iOS 4.1 extraído do IPSW oficial pelo próprio usuário
+- Interface própria em C com framebuffer
+- brcmfmac para o BCM4329
+- librespot planejado para o Spotify
+
+## Tutorial / Como testar (quando os arquivos forem publicados)
+
+> ⚠️ Os arquivos ainda **não** foram publicados. Eles serão filtrados antes da publicação — nenhum código-fonte, kit, blob ou calibração está disponível neste repositório por enquanto.
+
+### O que você precisa
+
+- iPod touch 4 de 32 GB com iOS 6.1.6 e jailbreak
+- Cabo de 30 pinos
+- Computador com Linux live (Fedora)
+- Backup do aparelho feito antes de começar
+- Bateria acima de 80%
+
+Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
+
+1. Extraia do **seu próprio aparelho** o iBSS, os firmwares e a calibração. Nunca baixe blobs de terceiros.
+2. Prepare o computador com Linux live (Fedora) e conecte o iPod touch 4 pelo cabo de 30 pinos.
+3. Coloque o aparelho em modo DFU e faça o boot em RAM via OpeniBoot.
+4. O boot acontece só na RAM, **sem escrever na NAND**.
+5. Para voltar ao iOS, basta um hard reset.
+
+---
+
+## What works today
+
+**Proven on the device:**
+
+- RAM boot via DFU + OpeniBoot, proven on the device
+- LuzOS gesture interface designed
+- Home, Volume and Power buttons working
+- Real terminal
+- Diagnostics screen
+
+**In testing:**
+
+- Touch: driver with real calibration, with an address conflict being fixed
+- Wi-Fi
+- USB networking
+
+**Coming next:**
+
+- Bluetooth (the `.hcd` firmware is still missing)
+- CS42L59 audio
+- Spotify Connect
+
+## What we're using
+
+- Alpine Linux ARMv7
+- Linux kernel 6.17 (apple-n90 fork adapted for n81ap)
+- OpeniBoot (archeYR fork)
+- limera1n via syringe/loadibec
+- iOS 4.1 iBSS extracted from the official IPSW by the user themselves
+- Custom UI in C with framebuffer
+- brcmfmac for the BCM4329
+- librespot planned for Spotify
+
+## Tutorial / How to test (once the files are published)
+
+> ⚠️ The files have **not** been published yet. They will be filtered before publication — no source code, kits, blobs or calibration data are available in this repository for now.
+
+### What you need
+
+- iPod touch 4, 32 GB, running iOS 6.1.6 with a jailbreak
+- 30-pin cable
+- A computer with a live Linux (Fedora)
+- A backup of the device made before you start
+- Battery above 80%
+
+Once the files are published, the steps will look roughly like this:
+
+1. Extract the iBSS, firmwares and calibration from **your own device**. Never download blobs from third parties.
+2. Prepare the computer with live Linux (Fedora) and connect the iPod touch 4 with the 30-pin cable.
+3. Put the device in DFU mode and boot in RAM via OpeniBoot.
+4. The boot happens in RAM only, **without writing to the NAND**.
+5. To go back to iOS, just do a hard reset.
