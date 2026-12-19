@@ -227,14 +227,14 @@ with a brand-new face. ✨
 
 - iPod touch 4 de 32 GB com iOS 6.1.6 e jailbreak
 - Cabo de 30 pinos
-- Computador com Linux live (Fedora)
+- Computador com um Linux live em pendrive (qualquer distribuição atual, ex.: Fedora ou Ubuntu)
 - Backup do aparelho feito antes de começar
 - Bateria acima de 80%
 
 Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
 
 1. Extraia do **seu próprio aparelho** o iBSS, os firmwares e a calibração. Nunca baixe blobs de terceiros.
-2. Prepare o computador com Linux live (Fedora) e conecte o iPod touch 4 pelo cabo de 30 pinos.
+2. Prepare o computador com um Linux live em pendrive (qualquer distribuição atual, ex.: Fedora ou Ubuntu) e conecte o iPod touch 4 com o cabo de 30 pinos e inicie o OpeniBoot.
 3. Coloque o aparelho em modo DFU e faça o boot em RAM via OpeniBoot.
 4. O boot acontece só na RAM, **sem escrever na NAND**.
 5. Para voltar ao iOS, basta um hard reset.
@@ -282,14 +282,14 @@ Quando os arquivos forem publicados, o passo a passo será mais ou menos assim:
 
 - iPod touch 4, 32 GB, running iOS 6.1.6 with a jailbreak
 - 30-pin cable
-- A computer with a live Linux (Fedora)
+- A computer with a Linux live USB (any current distro, e.g. Fedora or Ubuntu)
 - A backup of the device made before you start
 - Battery above 80%
 
 Once the files are published, the steps will look roughly like this:
 
 1. Extract the iBSS, firmwares and calibration from **your own device**. Never download blobs from third parties.
-2. Prepare the computer with live Linux (Fedora) and connect the iPod touch 4 with the 30-pin cable.
+2. Prepare the computer with a Linux live USB (any current distro, e.g. Fedora or Ubuntu) and connect the iPod touch 4 with the 30-pin cable.
 3. Put the device in DFU mode and boot in RAM via OpeniBoot.
 4. The boot happens in RAM only, **without writing to the NAND**.
 5. To go back to iOS, just do a hard reset.
